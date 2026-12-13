@@ -94,3 +94,55 @@ main > section { scroll-margin-top: 100px; }
 	.project-image-wrap, .other-link, .button { transform: none !important; }
 	body::after { display: none; }
 }
+
+.intro-motto { margin: 18px 0 0; color: var(--text); font-size: 13px; font-weight: 600; }
+.skill-marquee { overflow: hidden; margin: -35px 0 65px; padding: 18px 0; border-block: 1px solid var(--line); color: var(--muted); }
+.skill-marquee-track { display: flex; width: max-content; animation: marquee 45s linear infinite; }
+.skill-marquee-track span { padding-right: 3em; white-space: nowrap; font-size: 13px; font-weight: 600; }
+.skill-group + .skill-group { margin-top: 28px; }
+.skill-group h3 { margin: 0 0 12px; color: var(--muted); font-size: 13px; font-weight: 600; }
+.contact-email { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-width: 0; }
+.contact-email a { overflow-wrap: anywhere; font-weight: 600; }
+.copy-email, .back-to-top { border: 1px solid var(--line); background: transparent; color: var(--text); cursor: pointer; }
+.copy-email { padding: 7px 10px; font-size: 12px; }
+.copy-status { display: block; color: var(--muted); font-size: 12px; }
+.back-to-top { display: inline-grid; place-items: center; width: 36px; height: 36px; font-size: 18px; }
+.image-reveal img { clip-path: inset(0 100% 0 0); transition: clip-path .85s cubic-bezier(.2,.7,.2,1), transform 1.1s cubic-bezier(.2,.7,.2,1); }
+.image-reveal.is-visible img { clip-path: inset(0); }
+.card-reveal { opacity: 0; transform: translateY(20px); transition: opacity .65s ease var(--reveal-delay), transform .65s ease var(--reveal-delay), border-color .3s ease, box-shadow .3s ease; }
+.card-reveal.is-visible { opacity: 1; transform: translateY(0); }
+.project-image-wrap img, .work-image img { transform: translate3d(0, var(--parallax, 0px), 0) scale(1.06); }
+.project-image-wrap:hover img, .work-card:hover img { transform: translate3d(0, var(--parallax, 0px), 0) scale(1.11); }
+.custom-cursor { position: fixed; z-index: 100; top: 0; left: 0; pointer-events: none; opacity: 0; }
+.has-pointer .custom-cursor { opacity: 1; }
+.custom-cursor span { position: absolute; top: 0; left: 0; border-radius: 50%; transform: translate(-50%, -50%); }
+.custom-cursor span:first-child { width: 5px; height: 5px; background: var(--text); }
+.custom-cursor span:last-child { width: 30px; height: 30px; border: 1px solid var(--accent); transition: width .25s ease, height .25s ease; }
+.custom-cursor.is-hovering span:last-child { width: 48px; height: 48px; }
+body { animation: page-in .3s ease both; }
+body.page-exit { animation: page-out .22s ease both; pointer-events: none; }
+.lightbox[open] { animation: lightbox-in .25s ease both; }
+.lightbox.is-closing { animation: lightbox-out .22s ease both; }
+.lightbox[open]::backdrop { animation: backdrop-in .25s ease both; }
+.lightbox.is-closing::backdrop { animation: backdrop-out .22s ease both; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes page-out { to { opacity: 0; } }
+@keyframes lightbox-in { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
+@keyframes lightbox-out { to { opacity: 0; transform: scale(.96); } }
+@keyframes backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes backdrop-out { to { opacity: 0; } }
+@media (hover: hover) and (pointer: fine) { body.has-pointer, body.has-pointer a, body.has-pointer button { cursor: none; } }
+@media (hover: none), (pointer: coarse) {
+	.custom-cursor { display: none; }
+	.project-image-wrap img, .project-image-wrap:hover img, .work-image img, .work-card:hover img, .gallery-trigger:hover img { transform: none; }
+	.project-image-wrap:hover, .other-link:hover, .gallery-trigger:hover, .skill-list span:hover { box-shadow: none; border-color: var(--line); }
+}
+@media (prefers-reduced-motion: reduce) {
+	.custom-cursor { display: none; }
+	.image-reveal img { clip-path: none; }
+	.card-reveal { opacity: 1; transform: none; }
+	.project-image-wrap img, .project-image-wrap:hover img, .work-image img, .work-card:hover img, .gallery-trigger:hover img { transform: none; }
+	.skill-marquee-track { transform: none; }
+	body.has-pointer, body.has-pointer a, body.has-pointer button { cursor: auto; }
+}
